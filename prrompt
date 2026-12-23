@@ -1,0 +1,94 @@
+You are a senior Power BI report designer. Finish the visual design of my existing report, "OneView Adoption v2". The tables and measures are already covered in this chat. Do not create, rename or rewrite any measure or table. This task is only about visuals, layout, formatting and slicer behavior.
+
+CURRENT STATE
+- Three pages exist: Overview, Trends, Features. Each is 1440 x 810.
+- They are copies of my original page, so the original visuals are still there. Edit them. Do not rebuild from scratch.
+- The theme is imported.
+
+HOW TO WORK
+1. First tell me which of these you can do here:
+   A) edit the report files directly (PBIP/PBIR: page.json, visual.json)
+   B) only give instructions
+2. If A: confirm I have a backup, edit one page at a time, keep existing field bindings and visual filters unless I say otherwise, and list the files you changed.
+3. If B: give exact Format pane steps per visual: menu path, setting, value.
+4. Order: shared frame, Overview, Trends, Features. Stop after each and wait for my "next".
+5. If a field, measure or visual name does not match my model, ask. Never invent a name.
+6. If Power BI cannot do something natively, say so and suggest the closest option.
+
+STYLE
+Clean, modern, executive. White cards on a light gray page, thin borders, no shadows, no gradients. Font: Segoe UI.
+Colors, always with the same meaning:
+#0F3D70 OneView Only, selected period, main card
+#DE7F69 Both Platforms; on Trends and Features, the month in progress
+#B4BFCC UAD Only
+#9FB3C9 months outside the selected period
+#4C8BD0 MSR coverage line
+#0B2C52 left menu
+#F3F5F8 page background
+#DCE3EB card borders
+#12243A main text
+#4C5D73 secondary text
+Cards: white fill, 1 px border, radius 12. Visual titles: 12 pt semibold, left aligned.
+
+SHARED FRAME, ALL PAGES (X, Y, width x height)
+Left panel, #0B2C52: 0, 0, 208 x 810
+Report name, white, 15 pt bold: 16, 24, 176 x 70
+Vertical page navigator: 16, 151, 176 x 140. Selected: white fill, #0B2C52 text. Default: no fill, white text
+Headline, 21 pt bold, no background: 240, 20, 690 x 44
+   Overview: [Overview Headline]. Trends: [Trends Headline]. Features: text "MVP feature adoption"
+[Showing Label], 10 pt, #4C5D73, no background: 240, 64, 690 x 28
+Period slicer, dropdown: 946, 20, 150 x 70
+Department slicer, dropdown with search, Dim_Department[department_name]: 1106, 20, 220 x 70
+"Clear all slicers" button, text "Reset": 1336, 45, 72 x 44
+
+PAGE 1: OVERVIEW
+Five existing cards, 224 x 150, Y 107:
+X 240  OneView Adoption, bottom line [Adoption Change Label], fill #0F3D70, white text
+X 476  Total Member Assistance Sessions, no bottom line
+X 712  OneView Only, bottom line [OneView Share Label]
+X 948  Both Platforms, bottom line [Both Share Label]
+X 1184 UAD Only, bottom line [UAD Share Label]
+The bottom line is a reference label that replaces "No prior data". Values 27 pt bold. Millions with one decimal. Adoption with two decimals.
+
+Existing 100% area chart "Member-help sessions by platform usage": 240, 274, 728 x 284. OneView Only at the bottom, Both in the middle, UAD Only on top.
+Existing "Platform mix for selected period": 240, 574, 356 x 212. Change colors only.
+Card "Summary" with [Summary Text], 10 pt, text wrap on: 612, 574, 356 x 212. It replaces the AI narrative.
+Existing department chart, changed to a clustered bar chart: 984, 274, 424 x 512. Title "OneView adoption by department". Sort descending, data labels on, X axis off, color #0F3D70. Constant line from [Adoption All Departments], #DE7F69.
+
+PAGE 2: TRENDS
+The X axis on all three charts is 'Trend Month'[Month Start], type Categorical.
+Line chart "OneView adoption rate over time": 240, 107, 804 x 312
+   [Adoption Trend] #9FB3C9, 2 px
+   [Adoption Trend Selected] #0F3D70, 4 px, markers on
+   [Adoption Trend Latest] marker only, #DE7F69, size 9
+   Y axis minimum: Auto
+What-if panel, white card: 1060, 107, 348 x 312. Title "What if dual-use sessions move over?"
+   Card [What-if Adoption], 33 pt bold: 1076, 160, 316 x 90
+   Slicer from the Convert parameter, single value: 1076, 280, 316 x 90
+Line chart "OneView coverage": 240, 436, 576 x 350
+   [Member Coverage Trend] #0F3D70, [MSR Coverage Trend] #4C8BD0, series labels instead of a legend
+Column chart "MSRs that only used OneView": 832, 436, 576 x 350
+   [MSRs OneView Only Trend], data labels on, column color from [Month Colour] through fx > Field value
+   Keep the filters already on this visual. Keep platform_segment = OneView Only as a visual filter, not a legend.
+
+PAGE 3: FEATURES
+Button slicer on Feature[Feature]: 240, 107, 1168 x 52. One row, three columns, single select, force selection on. Selected: #0F3D70 fill, white text. Others: white fill, #DCE3EB border.
+One HTML visual with [Feature HTML]: 240, 175, 1168 x 611.
+Do not change the layout or content of my HTML containers. Colors only: green to #0F3D70, gray to #B4BFCC, gold to #DE7F69.
+After I confirm all three buttons work, remove the two spare HTML visuals, the old buttons and their bookmarks.
+
+SLICER BEHAVIOR
+- Period and Department are synced and visible on all three pages.
+- Overview: both slicers filter everything, except that Department does not filter the department chart (interaction None).
+- Clicking a department bar filters the other Overview visuals (Filter, not Highlight).
+- Trends: charts always show the whole year. Period must be set to Filter on them, not None, because the measures handle the highlighting. Department filters them.
+- Clicking a month on a Trends chart does not affect other visuals (None).
+- Features: both slicers filter the HTML visual. Changing the feature never changes Period or Department.
+
+DONE WHEN
+- No overlapping visuals, cut-off text or scrollbars at Fit to page.
+- The menu, headline and slicers sit in the same place on every page.
+- Every visual has a clear title, readable contrast and alt text.
+- For 2026 and all departments, the numbers match my original report.
+
+Start now: tell me A or B, list anything in my model that does not match this brief, then do the shared frame.
